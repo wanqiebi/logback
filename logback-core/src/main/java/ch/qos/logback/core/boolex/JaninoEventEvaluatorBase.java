@@ -13,10 +13,10 @@
  */
 package ch.qos.logback.core.boolex;
 
+import org.codehaus.janino.ScriptEvaluator;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import org.codehaus.janino.ScriptEvaluator;
 
 /**
  * Abstract class which sets the groundwork for janino based evaluations.
@@ -52,17 +52,18 @@ abstract public class JaninoEventEvaluatorBase<E> extends EventEvaluatorBase<E> 
 
     @Override
     public void start() {
-        try {
+        /*try {
             assert context != null;
             scriptEvaluator = new ScriptEvaluator(getDecoratedExpression(), EXPRESSION_TYPE, getParameterNames(), getParameterTypes(), THROWN_EXCEPTIONS);
             super.start();
         } catch (Exception e) {
             addError("Could not start evaluator with expression [" + expression + "]", e);
-        }
+        }*/
+        throw new UnsupportedOperationException("JaninoEventEvaluatorBase start is DISABLED for security reasons (CVE-2024-12798). ");
     }
 
     public boolean evaluate(E event) throws EvaluationException {
-        if (!isStarted()) {
+        /*if (!isStarted()) {
             throw new IllegalStateException("Evaluator [" + name + "] was called in stopped state");
         }
         try {
@@ -74,7 +75,8 @@ abstract public class JaninoEventEvaluatorBase<E> extends EventEvaluatorBase<E> 
                 stop();
             }
             throw new EvaluationException("Evaluator [" + name + "] caused an exception", ex);
-        }
+        }*/
+        throw new UnsupportedOperationException("JaninoEventEvaluatorBase evaluate is DISABLED for security reasons (CVE-2024-12798). ");
     }
 
     public String getExpression() {

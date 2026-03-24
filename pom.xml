@@ -7,7 +7,7 @@
 
   <groupId>ch.qos.logback</groupId>
   <artifactId>logback-parent</artifactId>
-  <version>1.2.14-SNAPSHOT</version>
+  <version>1.5.32</version>
   <packaging>pom</packaging>
 
   <name>Logback-Parent</name>
